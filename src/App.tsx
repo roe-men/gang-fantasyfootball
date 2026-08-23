@@ -12,7 +12,7 @@ type View = 'stats' | 'draft';
 
 function App() {
   const [view, setView] = useState<View>('stats');
-  const [selectedStat, setSelectedStat] = useState<StatKey>('total_wins');
+  const [selectedStat, setSelectedStat] = useState<StatKey>('lifetime_earnings');
   const { data, isLoading, error, refetch } = useOwnerStats();
   const {
     data: picks,
