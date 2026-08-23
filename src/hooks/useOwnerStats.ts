@@ -17,7 +17,7 @@ export function useOwnerStats() {
       setError(null);
 
       const { data: stats, error: err } = await supabase
-        .from('owner_stats')
+        .from('owner_stats_with_earnings')
         .select('*')
         .order('total_wins', { ascending: false });
 

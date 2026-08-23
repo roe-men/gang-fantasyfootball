@@ -15,6 +15,13 @@ export interface OwnerStats {
   last_season: number | null;
   playoff_appearences: number | null;
   playoff_percentage: number | null;
+  lifetime_earnings: number | null;
+  first_place_earnings: number | null;
+  second_place_earnings: number | null;
+  third_place_earnings: number | null;
+  other_earnings: number | null;
+  second_place_finishes: number | null;
+  third_place_finishes: number | null;
 }
 
 export type StatKey =
@@ -26,7 +33,14 @@ export type StatKey =
   | 'avg_points_per_season'
   | 'playoff_appearences'
   | 'playoff_percentage'
-  | 'seasons_played';
+  | 'seasons_played'
+  | 'lifetime_earnings'
+  | 'first_place_earnings'
+  | 'second_place_earnings'
+  | 'third_place_earnings'
+  | 'other_earnings'
+  | 'second_place_finishes'
+  | 'third_place_finishes';
 
 export interface StatOption {
   key: StatKey;
