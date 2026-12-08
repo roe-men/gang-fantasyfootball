@@ -89,9 +89,22 @@ function App() {
 
         <footer className="bg-gray-50 border-t border-gray-200 px-4 py-4 text-center text-sm text-gray-600">
           {view === 'stats' ? (
-            <p>{data.length} owners • Updated live from league</p>
+            <>
+              <p>{data.length} owners • Updated live from league</p>
+              {data.some((o) => o.live_season) && (
+                <p className="mt-1 text-xs text-gray-500">
+                  Wins, losses, points and win % include the{' '}
+                  {data.find((o) => o.live_season)?.live_season} regular season to date.
+                  Championships, playoffs and per-season averages count completed seasons only.
+                </p>
+              )}
+            </>
           ) : (
-            <p>{picks.length} drafted players • 2020–2025 boards</p>
+            <p>
+              {picks.length} drafted players
+              {picks.length > 0 &&
+                ` • ${Math.min(...picks.map((p) => p.year))}–${Math.max(...picks.map((p) => p.year))} boards`}
+            </p>
           )}
         </footer>
       </div>

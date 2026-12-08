@@ -21,6 +21,15 @@ const PX1 = W - M.r;
 const PY0 = M.t;
 const PY1 = H - M.b;
 
+// A season is "in progress" from September until the title game in early
+// January; its points are season-to-date, so label it rather than let it read
+// as a finished year.
+function isInProgress(year: number, now = new Date()): boolean {
+  const y = now.getFullYear();
+  const m = now.getMonth(); // 0 = Jan
+  return (year === y && m >= 8) || (year === y - 1 && m === 0);
+}
+
 const Y_MIN = -250;
 const Y_MAX = 210;
 const REACH_LIM = 72;
@@ -246,9 +255,16 @@ export function DraftScatter({ data, isLoading }: Props) {
         {years.map((y) => (
           <button key={y} onClick={() => setYear(y)} className={chip(year === y)}>
             {y}
+            {isInProgress(y) && <span className="ml-1 font-normal opacity-70">· live</span>}
           </button>
         ))}
       </div>
+      {years.some((y) => isInProgress(y)) && (year === 'all' || isInProgress(year)) && (
+        <p className="-mt-1 mb-3 text-xs text-amber-700">
+          {years.find((y) => isInProgress(y))} is still being played: points are season-to-date,
+          and drafted players since dropped (injuries, cuts) aren't shown yet.
+        </p>
+      )}
 
       <div className="mb-3">
         <select
@@ -412,7 +428,7 @@ export function DraftScatter({ data, isLoading }: Props) {
                 {hovered.round}, pick {hovered.pick_number}
               </div>
               <div>
-                {Math.round(hovered.points)} pts · average starter scored{' '}
+                {Math.round(hovered.points)} pts{isInProgress(hovered.year) ? ' so far' : ''} · average starter scored{' '}
                 {Math.round(hovered.starter_avg)}
               </div>
               {hovered.adp_delta !== null && (

@@ -22,6 +22,11 @@ export interface OwnerStats {
   other_earnings: number | null;
   second_place_finishes: number | null;
   third_place_finishes: number | null;
+  // In-progress season (regular season to date), already folded into the
+  // totals above. null/0 once the season is rebuilt into owner_stats.
+  live_season: number | null;
+  live_wins: number | null;
+  live_losses: number | null;
 }
 
 export type StatKey =

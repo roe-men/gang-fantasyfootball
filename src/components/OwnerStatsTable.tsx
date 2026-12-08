@@ -62,6 +62,11 @@ export function OwnerStatsTable({ data, selectedStat, isLoading }: OwnerStatsTab
                   </td>
                   <td className="px-4 py-3 text-sm font-medium text-gray-900">
                     {owner.real_name || 'Unknown Owner'}
+                    {owner.live_season && (
+                      <span className="ml-2 text-xs font-normal text-gray-400">
+                        {owner.live_season}: {owner.live_wins}–{owner.live_losses}
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-sm font-semibold text-right text-blue-600">
                     {formattedValue}
